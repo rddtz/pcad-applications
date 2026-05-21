@@ -1,0 +1,61 @@
+# -*- mode: org -*-
+
+#+TITLE: Parallel Computing Education Tools @ PCAD
+
+Interactive tools for teaching parallel computing concepts, built for
+the [[http://pcad.inf.ufrgs.br][PCAD]] cluster at the Institute of Informatics, UFRGS. Originally
+developed for *UFRGS Open Day* (/Portas Abertas/), they are designed to
+make abstract parallel computing concepts tangible through real-time
+visual feedback — usable both in informal demos and formal
+undergraduate settings.
+
+* Applications
+
+** [[https://github.com/schnorr/fractal_pcad][fractal-pcad]] — Mandelbrot Set
+
+An interactive Mandelbrot Set renderer that runs on an MPI cluster
+using a coordinator–worker model. The coordinator discretizes the
+fractal canvas into blocks and distributes them dynamically to workers
+on demand. As the fractal renders block by block, users can directly
+observe load imbalance (easy regions fill instantly while dense
+regions take longer) and tune granularity in real time. A per-worker
+color overlay makes the dynamic work distribution visible on the
+canvas itself.
+
+** [[https://github.com/schnorr/ncorpos_pcad][ncorpos-pcad]] — N-Body Gravitational Simulation
+
+An interactive galaxy simulation where $N$ particles interact through
+Newtonian gravity. Unlike the Mandelbrot set, this is a tightly
+coupled problem: every step requires all particle positions, so all
+MPI ranks must synchronize via a collective operation before
+proceeding. Particles are statically partitioned across ranks, and
+users can watch the galaxy evolve in real time while switching to a
+per-worker color mode to see exactly which rank owns which particles.
+
+* Cloning
+
+This repo uses Git submodules. Clone with:
+
+#+begin_src shell
+git clone --recurse-submodules https://github.com/rddtz/pcad-applications
+#+end_src
+
+Or, if you already cloned without it:
+
+#+begin_src shell
+git submodule update --init --recursive
+#+end_src
+
+Each submodule builds independently — see the =README.org= inside each folder for build and run instructions.
+
+* People
+
+- *Prof. Lucas Mello Schnorr* — [[https://github.com/schnorr][@schnorr]]
+- *Rayan Raddatz de Matos* — [[https://github.com/rddtz][@rddtz]]
+- *Francisco Pegoraro Etcheverria* — [[https://github.com/thedoubleace][@thedoubleace]]
+- *Kenichi Brumati* — [[https://github.com/Kenichi220][@Kenichi220]]
+- *Enzo Lisbôa Peixoto* — [[https://github.com/enzolisp][@enzolisp]]
+- *Pedro Henrique Boniatti Colle* — [[https://github.com/sacolle][@sacolle]]
+- *Otho José Sirtoli Marcondes*
+
+Want to contribute or try the applications? Feel free to open an issue, submit a PR, or reach out to any of the people above.
