@@ -1,0 +1,6 @@
+[submodule "fractal-pcad"]
+	path = fractal-pcad
+	url = git@github.com:schnorr/fractal_pcad.git
+[submodule "ncorpos_pcad"]
+	path = ncorpos_pcad
+	url = git@github.com:schnorr/ncorpos_pcad.git
